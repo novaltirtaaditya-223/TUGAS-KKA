@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taktik Bermain Badminton | TONOV RADITYA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .strategy-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #21262d;
+            padding: 25px; margin-bottom: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: 0.3s;
+            border-radius: 6px;
+        }
+        .strategy-card:hover { border-color: #00f3ff; background: rgba(0, 243, 255, 0.05); }
+        .strategy-title { color: #00f3ff; font-family: 'Orbitron'; font-size: 1.2rem; margin-bottom: 5px; }
+        .badge-protocol {
+            background: rgba(0, 243, 255, 0.1);
+            color: #00f3ff;
+            padding: 6px 12px;
+            font-family: 'Orbitron';
+            font-size: 0.8rem;
+            border: 1px solid #00f3ff;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar-canggih">
+        <a href="index.html" class="logo">TR_TACTICS</a>
+        <nav><ul class="nav-links-canggih"><li><a href="index.html">Main_System</a></li></ul></nav>
+    </header>
+
+    <main class="section" style="padding-top: 150px;">
+        <h2 style="font-family: 'Orbitron'; color: #00f3ff; margin-bottom: 30px; letter-spacing: 2px;">[01] ATTACK_PROTOCOL (STRATEGI MENYERANG)</h2>
+        
+        <div class="strategy-card">
+            <div style="max-width: 75%;">
+                <h3 class="strategy-title">1. Power Smash (Pukulan Utama)</h3>
+                <p>Lakukan pukulan sekeras mungkin dari posisi belakang lapangan dengan melompat (Jump Smash) untuk menghasilkan sudut menukik tajam yang sulit dikembalikan lawan.</p>
+            </div>
+            <span class="badge-protocol">PHASE_01</span>
+        </div>
+
+        <div class="strategy-card">
+            <div style="max-width: 75%;">
+                <h3 class="strategy-title">2. Deceptive Drop Shot (Pukulan Tipuan)</h3>
+                <p>Gunakan ayunan raket yang cepat seolah-olah ingin melakukan smash keras, namun sentuh kok secara lembut di detik terakhir agar jatuh tipis di depan net lawan.</p>
+            </div>
+            <span class="badge-protocol">PHASE_02</span>
+        </div>
+
+        <div class="strategy-card">
+            <div style="max-width: 75%;">
+                <h3 class="strategy-title">3. Fast Drive Attack (Tekanan Cepat)</h3>
+                <p>Lancarkan pukulan datar dan cepat menyusur di atas net menuju area badan lawan untuk memaksa mereka melakukan kesalahan posisi atau pengembalian yang tanggung.</p>
+            </div>
+            <span class="badge-protocol">PHASE_03</span>
+        </div>
+
+
+        <h2 style="font-family: 'Orbitron'; color: #fff; margin-top: 60px; margin-bottom: 30px; letter-spacing: 2px;">[02] DEFENSE_PROTOCOL (STRATEGI BERTAHAN)</h2>
+        
+        <div class="strategy-card">
+            <div style="max-width: 75%;">
+                <h3 class="strategy-title">1. Low Defense Return (Menahan Smash)</h3>
+                <p>Rendahkan posisi badan dan siapkan raket di depan dada. Dorong kok secara halus kembali ke area net lawan (*netting*) untuk menetralisir serangan keras mereka.</p>
+            </div>
+            <span class="badge-protocol">SECURE_01</span>
+        </div>
+
+        <div class="strategy-card">
+            <div style="max-width: 75%;">
+                <h3 class="strategy-title">2. High Lift Clear (Membuang Bola)</h3>
+                <p>Ketika posisi tertekan, pukul kok melambung tinggi jauh ke garis belakang lapangan lawan. Ini memberi kamu waktu ekstra untuk kembali ke posisi tengah lapangan.</p>
+            </div>
+            <span class="badge-protocol">SECURE_02</span>
+        </div>
+
+        <div class="strategy-card">
+            <div style="max-width: 75%;">
+                <h3 class="strategy-title">3. Interception Play (Potong Bola)</h3>
+                <p>Bagi sektor ganda, potong arah laju kok di area tengah sebelum mencapai area belakang. Ini memutus momentum serangan beruntun dari pihak lawan secara instan.</p>
+            </div>
+            <span class="badge-protocol">SECURE_03</span>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>// 2026 TONOV RADITYA. TACTICAL MODULE COMPLETED.</p>
+    </footer>
+
+    <script>
+        let audioCtx;
+        const playClick = () => {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        };
+        document.querySelectorAll('a').forEach(el => el.addEventListener('mousedown', playClick));
+    </script>
+</body>
+</html>

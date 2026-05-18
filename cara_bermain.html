@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cara Bermain Badminton | TONOV RADITYA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-badminton {
+            height: 45vh;
+            background: linear-gradient(45deg, #05080b, #00f3ff22);
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; padding-top: 80px;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+        }
+        .tactics-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid #21262d;
+            padding: 30px; text-align: left;
+            transition: 0.3s; border-radius: 8px;
+        }
+        .tactics-card:hover { border-color: #00f3ff; background: rgba(0, 243, 255, 0.05); }
+        .icon-cyber { font-size: 2rem; color: #00f3ff; margin-bottom: 15px; display: block; font-family: 'Orbitron'; }
+    </style>
+</head>
+<body>
+    <header class="navbar-canggih">
+        <a href="index.html" class="logo">TR_BADMINTON</a>
+        <nav><ul class="nav-links-canggih"><li><a href="index.html">Main_System</a></li></ul></nav>
+    </header>
+
+    <div class="hero-badminton">
+        <h1 style="font-family: 'Orbitron'; color: #fff; letter-spacing: 3px;">BADMINTON_PLAY_PROTOCOL</h1>
+    </div>
+
+    <main class="section">
+        <h2 style="font-family: 'Orbitron'; color: #00f3ff; margin-bottom: 30px;">01. SYSTEM_REQUIREMENTS (PERALATAN)</h2>
+        <div class="card-grid">
+            <div class="tactics-card">
+                <span class="icon-cyber">[ RAKET ]</span>
+                <h3>Raket Badminton</h3>
+                <p>Senjata utama pemain. Pilih raket yang sesuai dengan tipe permainanmu (berat di kepala untuk *smash* kuat, atau ringan untuk kontrol cepat).</p>
+            </div>
+            <div class="tactics-card">
+                <span class="icon-cyber">[ SHUTTLE ]</span>
+                <h3>Shuttlecock (Kok)</h3>
+                <p>Bola bulu yang digunakan dalam permainan. Terbuat dari bulu angsa/ayam asli untuk kompetisi atau bahan nilon untuk latihan ringan.</p>
+            </div>
+            <div class="tactics-card">
+                <span class="icon-cyber">[ COURT ]</span>
+                <h3>Lapangan & Net</h3>
+                <p>Area pertempuran berukuran 13.40 x 6.10 meter dengan net setinggi 1.55 meter di bagian tengah lapangan.</p>
+            </div>
+        </div>
+
+        <h2 style="font-family: 'Orbitron'; color: #00f3ff; margin-top: 60px; margin-bottom: 30px;">02. CORE_SKILLS (TEKNIK DASAR)</h2>
+        <div class="card-grid">
+            <div class="tactics-card">
+                <h3>Cara Memegang Raket (Grip)</h3>
+                <p style="margin-top: 10px;">Gunakan **Forehand Grip** (seperti bersalaman) untuk pukulan kanan dan **Backhand Grip** (ibu jari menekan handle) untuk pukulan kiri.</p>
+            </div>
+            <div class="tactics-card">
+                <h3>Gerakan Kaki (Footwork)</h3>
+                <p style="margin-top: 10px;">Kelincahan posisi kaki adalah kunci. Selalu kembali ke posisi tengah lapangan setelah melakukan pukulan agar siap mengejar kok.</p>
+            </div>
+            <div class="tactics-card">
+                <h3>Jenis Pukulan (Strokes)</h3>
+                <p style="margin-top: 10px;">Kuasai pukulan dasar: **Service** (memulai game), **Lob** (melambung tinggi ke belakang), **Drop Shot** (menukik tipis di depan net), dan **Smash** (pukulan keras menukik tajam).</p>
+            </div>
+        </div>
+
+        <h2 style="font-family: 'Orbitron'; color: #fff; margin-top: 60px; margin-bottom: 30px;">03. GAME_RULES (ATURAN SKOR)</h2>
+        <div class="info-card">
+            <h3 style="color: #00f3ff; font-family: 'Orbitron';">SISTEM RELE POIN (21 POIN)</h3>
+            <p style="margin-top: 10px; line-height: 1.8;">
+                * Permainan dimenangkan setelah salah satu tim/pemain mencapai **21 poin** terlebih dahulu.<br>
+                * Setiap kali server mati atau kok keluar, poin akan langsung bertambah bagi lawan (*Rally Point*).<br>
+                * Jika terjadi skor imbang 20-20, pertandingan dilanjutkan hingga terjadi selisih 2 poin (contoh: 22-20).<br>
+                * Pindah tempat dilakukan setiap kali pergantian set (game).
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>// 2026 TONOV RADITYA. BADMINTON MANUAL LOADED.</p>
+    </footer>
+
+    <script>
+        // Audio klik bawaan dari kode sistemmu sebelumnya
+        let audioCtx;
+        const playClick = () => {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+        };
+        document.querySelectorAll('a').forEach(el => el.addEventListener('mousedown', playClick));
+    </script>
+</body>
+</html>

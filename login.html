@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System | TONOV RADITYA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-page {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #0a0f14 0%, #05080b 100%);
+        }
+        .login-container {
+            width: 100%; max-width: 400px;
+            background: rgba(13, 17, 23, 0.9);
+            padding: 40px;
+            border: 1px solid #00f3ff;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+        }
+        h2 { font-family: 'Orbitron'; color: #00f3ff; margin-bottom: 20px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 0.8rem; color: #00f3ff; }
+        input {
+            width: 100%; padding: 12px;
+            background: #05080b; border: 1px solid #21262d;
+            color: #fff; border-radius: 5px;
+        }
+        input:focus { border-color: #00f3ff; outline: none; }
+        .submit-btn {
+            width: 100%; padding: 12px;
+            background: #00f3ff; border: none;
+            font-family: 'Orbitron'; font-weight: bold; cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { box-shadow: 0 0 20px #00f3ff; }
+    </style>
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-container">
+            <h2>SYSTEM_ACCESS</h2>
+            <form>
+                <div class="form-group">
+                    <label>IDENTITAS_USER</label>
+                    <input type="text" placeholder="Username/Email">
+                </div>
+                <div class="form-group">
+                    <label>SECURITY_CODE</label>
+                    <input type="password" placeholder="Password">
+                </div>
+                <button type="submit" class="submit-btn">AUTHORIZE</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; font-size: 0.8rem;">
+                <a href="index.html" style="color: #666; text-decoration: none;">Kembali ke Home</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

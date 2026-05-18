@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TONOV RADITYA | Cyber System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar-canggih">
+        <a href="index.html" class="logo">TR_SYSTEM</a>
+        <nav>
+            <ul class="nav-links-canggih">
+                <li><a href="login.html" class="btn-primary">Access_Login</a></li>
+                <li><a href="siapa-kami.html">Siapa Kami</a></li>
+                <li><a href="cara_bermain.html">Cara Bermain</a></li>
+				<li><a href="kerjasama.html">Kolaborasi</a></li>
+                <li><a href="taktik_bermain.html">Taktik Bermain</a></li>
+                <li><a href="alat.html">Alat Bermain</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-header">
+        <div class="hero-content">
+            <h1>TONOV RADITYA</h1>
+            <p>Sistem ini hadir untuk <span class="typing-text"></span></p>
+            <a href="siapa-kami.html" class="cta-button">SCAN DATABASE</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>// 2026 TONOV RADITYA. ALL SYSTEMS OPERATIONAL.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. LOGIKA AUDIO CYBER ---
+            let audioCtx;
+            const initAudio = () => {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            };
+
+            const playCyberClick = () => {
+                initAudio();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+
+                oscillator.type = 'sine'; // Suara murni digital
+                oscillator.frequency.setValueAtTime(1200, audioCtx.currentTime); 
+                
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.1);
+            };
+
+            // Pasang suara ke semua elemen klik
+            document.querySelectorAll('a, button, .cta-button').forEach(el => {
+                el.addEventListener('mousedown', playCyberClick);
+            });
+
+
+            // --- 2. LOGIKA TYPEWRITER ---
+            const typingElement = document.querySelector('.typing-text');
+            const words = [
+                "Membangun Masa Depan.", 
+                "Memotivasi pemuda.", 
+                "Inovasi Generasi Selanjutnya.", 
+                "Integrasi kemampuan."
+            ];
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentWord = words[wordIndex];
+                
+                if (isDeleting) {
+                    typingElement.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let speed = isDeleting ? 50 : 100;
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    speed = 2000; // Jeda saat kalimat selesai
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % words.length;
+                    speed = 500;
+                }
+
+                setTimeout(type, speed);
+            }
+
+            // Style kursor ketik
+            typingElement.style.borderRight = '3px solid #00f3ff';
+            type();
+        });
+    </script>
+
+</body>
+</html>
